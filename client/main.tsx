@@ -446,7 +446,7 @@ function AgentDesk() {
               />
             </ToolbarPanel>
           )}
-          {import.meta.env.VITE_FEEDBACK_URL && <ToolbarPanel
+          <ToolbarPanel
             t={t}
             id="demo-feedback"
             titleId="feedback-heading"
@@ -472,24 +472,33 @@ function AgentDesk() {
                 />
               </svg>
             }
-            title={t('Feedback or questions?', 'Feedback oder Fragen?')}
+            title={t('About this demo', 'Über diese Demo')}
             open={menu === 'info'}
             setOpen={(open) => setMenu(open ? 'info' : null)}
           >
-            <p>
-              {t(
-                'I’d love to hear how the demo worked for you. Send me your feedback or questions.',
-                'Wie hat die Demo für dich funktioniert? Schreib mir dein Feedback oder deine Fragen.',
-              )}
-            </p>
+            <p>{t(
+              'This demo is a proof of concept and is not production-ready.',
+              'Diese Demo ist ein Machbarkeitsnachweis und nicht für den produktiven Einsatz geeignet.',
+            )}</p>
             <a
-              href={import.meta.env.VITE_FEEDBACK_URL}
+              href="https://github.com/joriskalz/tpe-demo-with-cci/blob/main/README.md#production-readiness-gaps-in-the-isv-demo"
               target="_blank"
               rel="noopener noreferrer"
             >
-              {t('Send feedback', 'Feedback senden')} ↗
+              {t('Production readiness gaps (README)', 'Was für den Produktiveinsatz fehlt (README)')} <span aria-hidden="true">↗</span>
             </a>
-          </ToolbarPanel>}
+            {import.meta.env.VITE_FEEDBACK_URL && (
+              <>
+                <p>{t(
+                  'I’d love to hear how the demo worked for you. Send me your feedback or questions.',
+                  'Wie hat die Demo für dich funktioniert? Schreib mir dein Feedback oder deine Fragen.',
+                )}</p>
+                <a href={import.meta.env.VITE_FEEDBACK_URL} target="_blank" rel="noopener noreferrer">
+                  {t('Send feedback', 'Feedback senden')} ↗
+                </a>
+              </>
+            )}
+          </ToolbarPanel>
           <ToolbarPanel
             t={t}
             id="scenario-guide"

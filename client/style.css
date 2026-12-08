@@ -432,6 +432,7 @@ dd {
 
 .toolbar > button[aria-controls="demo-feedback"] { display: inline-grid; place-items: center; padding: 7px; }
 #demo-feedback p { line-height: 1.5; }
+#demo-feedback a + p { margin-top: 16px; }
 #demo-feedback a { display: inline-block; margin-top: 12px; padding: 0; color: var(--primary); border: 0; text-decoration: underline; }
 .call-countdown {
   align-self: center;
